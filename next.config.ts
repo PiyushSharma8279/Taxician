@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  experimental: {
+    // 404 page for URLs that match no route (the root layout lives in app/[lang]).
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
