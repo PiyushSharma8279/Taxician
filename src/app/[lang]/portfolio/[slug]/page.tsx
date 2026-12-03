@@ -74,7 +74,7 @@ async function ProjectContent({ params }: { params: PageProps<"/[lang]/portfolio
                 {p.approach.map((a, k) => (
                   <Reveal key={a.title} delay={k * 0.08}>
                     <div className="flex gap-5 rounded-[24px] border border-line bg-white p-6 transition hover:border-brand/30 hover:shadow-lg">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink font-display text-sm font-bold text-lime">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink font-display text-sm font-bold text-accent">
                         0{k + 1}
                       </span>
                       <div>
@@ -108,7 +108,7 @@ async function ProjectContent({ params }: { params: PageProps<"/[lang]/portfolio
                 <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/60 blur-3xl" />
                 <h3 className="relative text-2xl font-bold leading-snug">{t.wantTitle}</h3>
                 <p className="relative mt-3 text-sm text-white/60">{t.wantText}</p>
-                <Button href={href("/contact")} variant="lime" className="relative mt-6">
+                <Button href={href("/contact")} variant="accent" className="relative mt-6">
                   {c.ui.serviceDetail.contact}
                 </Button>
               </div>

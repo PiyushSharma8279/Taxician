@@ -27,13 +27,13 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <About />
       <Services limit={6} />
+      <About />
       <AuditForm />
       <Strategy />
-      <Process />
-      <WhyUs />
       <Portfolio />
+      <WhyUs />
+      <Process />
       <Testimonials />
       <Pricing />
       <Tools />

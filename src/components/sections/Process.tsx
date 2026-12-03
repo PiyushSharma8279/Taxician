@@ -21,7 +21,7 @@ export default async function Process() {
             <Reveal key={p.step} delay={k * 0.12} className="group relative">
               <div className="relative z-10 mx-auto grid h-[104px] w-[104px] place-items-center rounded-full border-8 border-white bg-mist transition-colors duration-500 group-hover:bg-brand">
                 <p.icon className="h-9 w-9 text-brand transition-colors duration-500 group-hover:text-white" />
-                <span className="absolute -right-1 -top-1 grid h-9 w-9 place-items-center rounded-full bg-lime font-display text-xs font-bold text-ink">
+                <span className="absolute -right-1 -top-1 grid h-9 w-9 place-items-center rounded-full bg-accent font-display text-xs font-bold text-ink">
                   {p.step}
                 </span>
               </div>

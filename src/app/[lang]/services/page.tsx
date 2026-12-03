@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { landings } from "@/lib/content/landing";
 import { getContent } from "@/lib/server-lang";
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
@@ -15,12 +17,38 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const { c } = await getContent();
+  const { c, href, lang } = await getContent();
   const p = c.pages.services;
+  const groups = [
+    { kind: "city", title: lang === "de" ? "SEO in Ihrer Stadt" : "SEO in your city" },
+    { kind: "industry", title: lang === "de" ? "SEO für Ihre Branche" : "SEO for your industry" },
+  ];
   return (
     <>
       <PageHero title={p.title} highlight={p.highlight} text={p.text} crumbs={[{ label: c.nav.services }]} />
       <Services showHeading={false} />
+      <section className="py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-2">
+          {groups.map((g) => (
+            <div key={g.kind}>
+              <h2 className="text-2xl font-bold sm:text-3xl">{g.title}</h2>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {landings
+                  .filter((l) => l.kind === g.kind)
+                  .map((l) => (
+                    <Link
+                      key={l.slug}
+                      href={href(`/services/${l.slug}`)}
+                      className="rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:border-brand hover:text-brand"
+                    >
+                      {l[lang].name}
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
       <Tools />
       <Strategy />
       <Process />

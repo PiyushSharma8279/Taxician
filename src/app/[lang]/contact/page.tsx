@@ -54,7 +54,7 @@ export default async function ContactPage() {
                   href={`mailto:${site.email}`}
                   className="group flex items-center gap-4 rounded-[24px] border border-line bg-white p-6 transition hover:border-brand/30 hover:shadow-lg"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-ink">
                     <Mail className="h-5 w-5" />
                   </span>
                   <span>
@@ -66,7 +66,7 @@ export default async function ContactPage() {
                   href={tel(site.usaPhone)}
                   className="group flex items-center gap-4 rounded-[24px] border border-line bg-white p-6 transition hover:border-brand/30 hover:shadow-lg"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-ink">
                     <Phone className="h-5 w-5" />
                   </span>
                   <span>
@@ -83,8 +83,8 @@ export default async function ContactPage() {
                 <div className="absolute left-[30%] top-[20%] h-40 w-1 rotate-12 bg-white/10" />
                 <div className="absolute left-0 top-1/2 h-1 w-full -rotate-6 bg-white/10" />
                 <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <span className="absolute -inset-4 animate-pulse-ring rounded-full bg-lime/50" />
-                  <span className="relative grid h-14 w-14 place-items-center rounded-full bg-lime text-ink shadow-xl">
+                  <span className="absolute -inset-4 animate-pulse-ring rounded-full bg-accent/50" />
+                  <span className="relative grid h-14 w-14 place-items-center rounded-full bg-accent text-ink shadow-xl">
                     <MapPin className="h-6 w-6" />
                   </span>
                 </div>

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a1f;
-  --color-ink-2: #121232;
-  --color-ink-3: #1c1c45;
-  --color-brand: #6c47ff;
-  --color-brand-600: #5531ee;
-  --color-brand-300: #a996ff;
-  --color-brand-50: #f1edff;
-  --color-lime: #c6f65a;
-  --color-lime-600: #a8dc2e;
+  --color-ink: #0a1330;
+  --color-ink-2: #0f1c45;
+  --color-ink-3: #14255c;
+  --color-brand: #0b63e5;
+  --color-brand-600: #0a4fc4;
+  --color-brand-300: #7db4ff;
+  --color-brand-50: #e9f4ff;
+  --color-accent: #22d3ff;
+  --color-accent-600: #a8dc2e;
   --color-coral: #ff7a59;
-  --color-sky: #3ec7ff;
-  --color-mist: #f6f5fc;
-  --color-line: #e7e5f3;
-  --color-muted: #6b6a85;
+  --color-sky: #00d4ff;
+  --color-mist: #f3f8fe;
+  --color-line: #dfe9f7;
+  --color-muted: #5b6785;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
@@ -82,14 +82,14 @@ h1, h2, h3, h4, h5 {
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #6c47ff 0%, #a77bff 45%, #3ec7ff 100%);
+  background-image: linear-gradient(100deg, #1414c8 0%, #0b63e5 55%, #049fee 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-@utility text-gradient-lime {
-  background-image: linear-gradient(100deg, #c6f65a 0%, #7cf0c5 60%, #3ec7ff 100%);
+@utility text-gradient-accent {
+  background-image: linear-gradient(100deg, #22d3ff 0%, #5ee7ff 60%, #00d4ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

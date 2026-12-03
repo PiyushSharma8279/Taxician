@@ -4,20 +4,22 @@ export const defaultLang: Lang = "de";
 
 export const isLang = (v: string): v is Lang => (locales as readonly string[]).includes(v);
 
-/** Prefix an internal path with the language, e.g. ("de", "/about") -> "/de/about". */
+/** Public URL of an internal path: German has no prefix, e.g. ("en", "/about") -> "/en/about". */
 export function href(lang: Lang, path = "/") {
   if (/^(https?:|mailto:|tel:)/.test(path)) return path;
-  if (path === "/" || path === "") return `/${lang}`;
-  if (path.startsWith("/#")) return `/${lang}${path.slice(1)}`;
-  return `/${lang}${path}`;
+  const p = path === "/" ? "" : path.startsWith("/#") ? path.slice(1) : path;
+  if (lang === defaultLang) return p.startsWith("#") || !p ? `/${p}` : p;
+  return `/${lang}${p}`;
 }
 
-/** Swap the language segment of a pathname, keeping the rest of the URL. */
-export function switchLang(pathname: string, to: Lang) {
+/** Pathname without its language segment. */
+export function stripLang(pathname: string) {
   const parts = pathname.split("/");
-  if (parts[1] && isLang(parts[1])) parts[1] = to;
-  else parts.splice(1, 0, to);
-  return parts.join("/") || `/${to}`;
+  if (parts[1] && isLang(parts[1])) parts.splice(1, 1);
+  return parts.join("/") || "/";
 }
+
+/** The same page in another language. */
+export const switchLang = (pathname: string, to: Lang) => href(to, stripLang(pathname));
 
 export const intlLocale: Record<Lang, string> = { de: "de-DE", en: "en-GB" };

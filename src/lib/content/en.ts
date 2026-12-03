@@ -18,7 +18,7 @@ export const en: Content = {
 
   services: [
     {
-      slug: "seo",
+      slug: "seo-agentur",
       title: "Search Engine Optimisation",
       short: "Raise your visibility on Google and attract high-quality, relevant traffic.",
       description:
@@ -27,7 +27,7 @@ export const en: Content = {
       deliverables: ["Keyword research", "Technical SEO fixes", "On-page optimisation", "Performance report"],
     },
     {
-      slug: "social-media",
+      slug: "social-media-agentur",
       title: "Social Media Management",
       short: "Build meaningful interactions with your audience on every platform.",
       description:
@@ -36,7 +36,7 @@ export const en: Content = {
       deliverables: ["Content calendar", "Designed posts", "Audience engagement", "Monthly insights"],
     },
     {
-      slug: "ppc",
+      slug: "google-ads-agentur",
       title: "PPC Marketing",
       short: "Pay only when someone clicks — and drive highly targeted traffic.",
       description:
@@ -45,7 +45,7 @@ export const en: Content = {
       deliverables: ["Campaign setup", "Ad copy & creatives", "Bid management", "Performance report"],
     },
     {
-      slug: "web-development",
+      slug: "webentwicklung-agentur",
       title: "Website Design & Development",
       short: "Modern, fast websites designed to win customers.",
       description:
@@ -54,7 +54,7 @@ export const en: Content = {
       deliverables: ["Website design", "Development & launch", "Speed optimisation", "Ongoing maintenance"],
     },
     {
-      slug: "app-development",
+      slug: "app-entwicklung-agentur",
       title: "App Development",
       short: "Mobile apps that bring your business to your customers' pockets.",
       description:
@@ -72,7 +72,7 @@ export const en: Content = {
       deliverables: ["Content plan", "Written articles", "Blog publishing", "Content optimisation"],
     },
     {
-      slug: "link-building",
+      slug: "linkaufbau",
       title: "Link Building",
       short: "The essential element for your website's authority.",
       description:
@@ -81,7 +81,7 @@ export const en: Content = {
       deliverables: ["Link strategy", "Outreach & placements", "Backlink monitoring", "Performance report"],
     },
     {
-      slug: "local-seo",
+      slug: "google-business-profile-optimierung",
       title: "Google Business Profile",
       short: "Get found by customers searching near you.",
       description:
@@ -190,65 +190,6 @@ export const en: Content = {
         { title: "New website", text: "A modern, responsive website designed to turn visitors into enquiries." },
         { title: "Local visibility", text: "A complete Google Business Profile so nearby customers can find the business." },
         { title: "Ongoing advertising", text: "Managed campaigns and regular reports to keep growth on track." },
-      ],
-    },
-  ],
-
-  posts: [
-    {
-      slug: "seo-in-the-age-of-ai-overviews",
-      title: "SEO in the age of AI Overviews: what still works",
-      excerpt: "AI answers are eating clicks. Here's how to stay visible, get cited and keep organic traffic growing.",
-      category: "SEO",
-      readTime: "7 min read",
-      author: "TECH Codence Team",
-      body: [
-        "Search has changed more in the last two years than in the previous decade. AI Overviews and assistant-style answers now sit above the traditional ten blue links for a growing share of queries.",
-        "The good news: the fundamentals still matter. Pages that are technically sound, clearly structured and genuinely helpful are exactly what AI systems prefer to quote.",
-        "Start by mapping the questions your buyers ask at every stage, then answer each one directly in the first two sentences of a section. Support it with data, examples and schema markup so machines can parse it with confidence.",
-        "Finally, build brand mentions beyond your own site. Reviews, podcasts, industry roundups and digital PR all feed the signals that help AI assistants decide who to recommend.",
-      ],
-    },
-    {
-      slug: "google-ads-budget-guide",
-      title: "How to spend your first €1,000 on Google Ads (without wasting it)",
-      excerpt: "A practical, step-by-step framework for launching profitable search campaigns on a small budget.",
-      category: "PPC",
-      readTime: "9 min read",
-      author: "TECH Codence Team",
-      body: [
-        "Small budgets punish broad targeting. Your first job is to narrow focus: pick one high-intent service, one location and a tight set of exact and phrase match keywords.",
-        "Before launch, make sure conversion tracking is firing for calls, forms and WhatsApp clicks. Without it, automated bidding is flying blind.",
-        "Spend the first two weeks learning. Add negatives daily, pause keywords that eat spend without converting, and test two landing page headlines.",
-        "Once you have 30+ conversions, switch to target CPA bidding and expand gradually — one new ad group at a time.",
-      ],
-    },
-    {
-      slug: "local-seo-checklist",
-      title: "The local SEO checklist for businesses with several locations",
-      excerpt: "Everything you need to rank on Google Maps in every city you serve — in one checklist.",
-      category: "Local SEO",
-      readTime: "6 min read",
-      author: "TECH Codence Team",
-      body: [
-        "Local rankings come down to three things: relevance, distance and prominence. You can't move your shop, but you can control the other two.",
-        "Each location needs its own fully completed Google Business Profile with accurate categories, services, photos and weekly posts.",
-        "Build a dedicated landing page per location with unique content, embedded maps, local reviews and LocalBusiness schema.",
-        "Ask every happy customer for a review and respond to all of them — positive or negative — within 48 hours.",
-      ],
-    },
-    {
-      slug: "core-web-vitals-conversions",
-      title: "Why a faster website is your cheapest conversion win",
-      excerpt: "Shaving a second off load time can lift conversions more than a redesign. Here's where to start.",
-      category: "Web Design",
-      readTime: "5 min read",
-      author: "TECH Codence Team",
-      body: [
-        "Every extra second of load time costs you visitors, and visitors who wait are less likely to buy.",
-        "Begin with images: serve modern formats, size them correctly and lazy-load anything below the fold.",
-        "Next, audit third-party scripts. Chat widgets, heatmaps and old tracking pixels often add seconds of blocking time.",
-        "Finally, move to a modern framework or a well-tuned host with edge caching. The compound effect on SEO and conversions is significant.",
       ],
     },
   ],

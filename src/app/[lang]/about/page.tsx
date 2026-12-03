@@ -32,7 +32,7 @@ export default async function AboutPage() {
             return (
               <Reveal key={v.title} delay={k * 0.1}>
                 <div className="group h-full rounded-[28px] border border-line bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:bg-ink hover:text-white">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand text-white transition-colors group-hover:bg-lime group-hover:text-ink">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand text-white transition-colors group-hover:bg-accent group-hover:text-ink">
                     <Icon className="h-6 w-6" />
                   </span>
                   <h3 className="mt-6 text-xl font-bold">{v.title}</h3>

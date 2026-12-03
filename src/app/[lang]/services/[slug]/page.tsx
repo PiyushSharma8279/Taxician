@@ -14,15 +14,21 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import Faq from "@/components/sections/Faq";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
+import LandingPage from "@/components/sections/LandingPage";
+import Plans from "@/components/sections/Plans";
+import { getLanding, landingSlugs } from "@/lib/content/landing";
+import { serviceExtra } from "@/lib/content/service-extra";
 
 export function generateStaticParams() {
-  return serviceSlugs.map((slug) => ({ slug }));
+  return [...serviceSlugs, ...landingSlugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { lang, c } = await getContent();
   const s = c.services.find((x) => x.slug === slug);
+  const landing = getLanding(slug, lang);
+  if (landing) return pageMeta(lang, `/services/${slug}`, landing.title, landing.intro);
   return s ? pageMeta(lang, `/services/${slug}`, s.title, s.short) : {};
 }
 
@@ -36,18 +42,20 @@ export default function ServicePage({ params }: PageProps<"/[lang]/services/[slu
 
 async function ServiceContent({ params }: { params: PageProps<"/[lang]/services/[slug]">["params"] }) {
   const { slug } = await params;
-  const { c, href } = await getContent();
+  const { c, href, lang } = await getContent();
+  if (getLanding(slug, lang)) return <LandingPage slug={slug} />;
   const t = c.ui.serviceDetail;
   const s = c.services.find((x) => x.slug === slug);
   if (!s) notFound();
   const Icon = s.icon;
+  const extra = serviceExtra[s.slug]?.[lang];
 
   return (
     <>
       <PageHero title={s.title} text={s.short} crumbs={[{ label: c.nav.services, href: href("/services") }, { label: s.title }]} />
 
       <section className="py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_360px]">
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div>
             <Reveal>
               <div className={`relative overflow-hidden rounded-[32px] bg-gradient-to-br ${s.color} p-10 text-white sm:p-14`}>
@@ -56,8 +64,8 @@ async function ServiceContent({ params }: { params: PageProps<"/[lang]/services/
                   <span className="grid h-20 w-20 place-items-center rounded-3xl bg-white/20 backdrop-blur">
                     <Icon className="h-10 w-10" />
                   </span>
-                  <div className="sm:max-w-sm sm:text-right">
-                    <p className="font-display text-3xl font-extrabold sm:text-4xl">{s.title}</p>
+                  <div className="min-w-0 sm:max-w-sm sm:text-right">
+                    <p className="break-words font-display text-2xl font-extrabold hyphens-auto sm:text-3xl">{s.title}</p>
                     <p className="mt-2 text-white/80">{s.short}</p>
                   </div>
                 </div>
@@ -89,7 +97,7 @@ async function ServiceContent({ params }: { params: PageProps<"/[lang]/services/
               {s.deliverables.map((d, k) => (
                 <Reveal key={d} delay={k * 0.06}>
                   <div className="flex items-center gap-4 rounded-2xl bg-mist p-5">
-                    <FileCheck2 className="h-6 w-6 shrink-0 text-lime-600" />
+                    <FileCheck2 className="h-6 w-6 shrink-0 text-accent-600" />
                     <span className="font-medium">{d}</span>
                   </div>
                 </Reveal>
@@ -118,10 +126,10 @@ async function ServiceContent({ params }: { params: PageProps<"/[lang]/services/
             </div>
             <div className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-white">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/60 blur-3xl" />
-              <p className="relative text-xs font-semibold uppercase tracking-widest text-lime">{t.getEyebrow}</p>
+              <p className="relative text-xs font-semibold uppercase tracking-widest text-accent">{t.getEyebrow}</p>
               <h3 className="relative mt-3 text-2xl font-bold leading-snug">{t.getTitle}</h3>
               <p className="relative mt-3 text-sm text-white/60">{fill(t.getText, { service: s.title })}</p>
-              <Button href={href("/contact")} variant="lime" className="relative mt-6">
+              <Button href={href("/contact")} variant="accent" className="relative mt-6">
                 {t.contact}
               </Button>
             </div>
@@ -129,8 +137,35 @@ async function ServiceContent({ params }: { params: PageProps<"/[lang]/services/
         </div>
       </section>
 
+      {extra && (
+        <section className="bg-mist py-20">
+          <div className="container-x">
+            <h2 className="mx-auto max-w-3xl text-center text-3xl font-bold sm:text-4xl">{extra.headline}</h2>
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {extra.blocks.map((b) => (
+                <Reveal key={b.title} className="h-full">
+                  <div className="h-full rounded-[24px] border border-line bg-white p-7">
+                    <h3 className="text-lg font-bold">{b.title}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-muted">{b.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {extra?.plans && (
+        <section className="py-20">
+          <div className="container-x">
+            <h2 className="mb-10 text-center text-3xl font-bold sm:text-4xl">{c.ui.pricing.eyebrow}</h2>
+            <Plans plans={extra.plans} href={href("/contact")} cta={t.contact} />
+          </div>
+        </section>
+      )}
+
       <Process />
-      <Faq />
+      <Faq items={extra?.faqs} />
       <div className="pt-24" />
       <CtaBanner />
     </>

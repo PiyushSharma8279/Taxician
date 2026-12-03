@@ -23,14 +23,14 @@ export default async function About({ showStats = true }: { showStats?: boolean 
                     {[30, 45, 38, 60, 52, 75, 68, 90, 100].map((h, k) => (
                       <span
                         key={k}
-                        className="flex-1 rounded-t-md bg-gradient-to-t from-brand-300/40 to-lime"
+                        className="flex-1 rounded-t-md bg-gradient-to-t from-brand-300/40 to-accent"
                         style={{ height: `${h}%` }}
                       />
                     ))}
                   </div>
                 </div>
                 <div>
-                  <p className="font-display text-5xl font-extrabold text-lime">
+                  <p className="font-display text-5xl font-extrabold text-accent">
                     4.8/5
                   </p>
                   <p className="mt-1 text-sm text-white/70">{t.ratingLabel}</p>
@@ -38,7 +38,7 @@ export default async function About({ showStats = true }: { showStats?: boolean 
               </div>
             </div>
             <div className="flex flex-col gap-4 pt-12">
-              <div className="relative h-[200px] overflow-hidden rounded-[28px] bg-gradient-to-br from-lime to-[#7cf0c5] p-6">
+              <div className="relative h-[200px] overflow-hidden rounded-[28px] bg-gradient-to-br from-accent to-[#5ee7ff] p-6">
                 <Users className="h-10 w-10 text-ink" />
                 <p className="mt-6 font-display text-xl font-bold leading-tight text-ink">{t.clientsCard}</p>
               </div>
@@ -74,7 +74,7 @@ export default async function About({ showStats = true }: { showStats?: boolean 
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {t.points.map((p) => (
                 <li key={p} className="flex items-center gap-3 text-[15px] font-medium text-ink/85">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lime">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent">
                     <Check className="h-3.5 w-3.5 text-ink" strokeWidth={3} />
                   </span>
                   {p}

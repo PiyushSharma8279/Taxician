@@ -24,7 +24,7 @@ export default function ContactForm() {
         className="grid h-full place-items-center rounded-[32px] bg-ink p-12 text-center text-white"
       >
         <div>
-          <CheckCircle2 className="mx-auto h-16 w-16 text-lime" />
+          <CheckCircle2 className="mx-auto h-16 w-16 text-accent" />
           <h3 className="mt-6 text-3xl font-bold">{t.doneTitle}</h3>
           <p className="mt-3 text-white/60">{t.doneText}</p>
         </div>
@@ -91,7 +91,7 @@ export default function ContactForm() {
             onClick={() => setBudget(k)}
             aria-pressed={budget === k}
             className={`rounded-2xl border py-3 text-sm font-semibold transition ${
-              budget === k ? "border-ink bg-ink text-lime" : "border-line text-ink/70 hover:border-ink"
+              budget === k ? "border-ink bg-ink text-accent" : "border-line text-ink/70 hover:border-ink"
             }`}
           >
             {b}
@@ -104,7 +104,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand py-4 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(108,71,255,0.7)] transition hover:bg-brand-600 disabled:opacity-70"
+        className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand py-4 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(11,99,229,0.7)] transition hover:bg-brand-600 disabled:opacity-70"
       >
         {state === "loading" ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
         {t.send}

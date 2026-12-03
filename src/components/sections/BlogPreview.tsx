@@ -3,10 +3,11 @@ import Hl from "@/components/ui/Hl";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
+import { getPosts } from "@/lib/blog";
 import PostCard from "./PostCard";
 
 export default async function BlogPreview() {
-  const { c, href } = await getContent();
+  const { c, href, lang } = await getContent();
   const t = c.ui.blog;
   return (
     <section className="py-24">
@@ -24,7 +25,7 @@ export default async function BlogPreview() {
           </Reveal>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {c.posts.slice(0, 3).map((p, k) => (
+          {getPosts(lang).slice(0, 3).map((p, k) => (
             <Reveal key={p.slug} delay={k * 0.1} className="h-full">
               <PostCard post={p} href={href(`/blog/${p.slug}`)} />
             </Reveal>

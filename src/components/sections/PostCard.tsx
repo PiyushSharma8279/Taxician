@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
-import type { Post } from "@/lib/content";
+import type { Post } from "@/lib/blog";
 
 export default function PostCard({ post, href }: { post: Post; href: string }) {
   return (
@@ -17,7 +17,7 @@ export default function PostCard({ post, href }: { post: Post; href: string }) {
           <div className="h-3 w-1/2 rounded-full bg-white/25" />
         </div>
         <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">{post.category}</span>
-        <span className="absolute bottom-5 right-5 grid h-11 w-11 place-items-center rounded-full bg-lime text-ink transition-transform duration-500 group-hover:rotate-45">
+        <span className="absolute bottom-5 right-5 grid h-11 w-11 place-items-center rounded-full bg-accent text-ink transition-transform duration-500 group-hover:rotate-45">
           <ArrowUpRight className="h-5 w-5" />
         </span>
       </div>

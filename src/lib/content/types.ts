@@ -1,4 +1,4 @@
-import type { OfficeKey, PostSlug, ProjectSlug, ServiceSlug } from "@/lib/data";
+import type { OfficeKey, ProjectSlug, ServiceSlug } from "@/lib/data";
 
 /** A heading with a highlighted (gradient) part: [before, highlight, after?]. */
 export type HL = [string, string, string?];
@@ -23,16 +23,6 @@ export type ProjectText = {
   approach: TT[];
 };
 
-export type PostText = {
-  slug: PostSlug;
-  title: string;
-  excerpt: string;
-  category: string;
-  readTime: string;
-  author: string;
-  body: string[];
-};
-
 export type LegalDoc = { metaTitle: string; metaDescription: string; title: string; intro: string; sections: { title: string; body: string[] }[] };
 
 export type Content = {
@@ -49,7 +39,6 @@ export type Content = {
   pricing: { name: string; desc: string; features: string[] }[];
   faqs: { q: string; a: string }[];
   projects: ProjectText[];
-  posts: PostText[];
   marqueeWords: string[];
   highlights: { k: string; v: string }[];
 

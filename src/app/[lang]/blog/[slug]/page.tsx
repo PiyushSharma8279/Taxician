@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import PageSkeleton from "@/components/sections/PageSkeleton";
 import { notFound } from "next/navigation";
 import { Calendar, Clock } from "lucide-react";
-import { postSlugs } from "@/lib/data";
+import { getPosts, postSlugs } from "@/lib/blog";
 import { getContent } from "@/lib/server-lang";
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
@@ -17,8 +17,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { lang, c } = await getContent();
-  const p = c.posts.find((x) => x.slug === slug);
+  const { lang } = await getContent();
+  const p = getPosts(lang).find((x) => x.slug === slug);
   return p ? pageMeta(lang, `/blog/${slug}`, p.title, p.excerpt) : {};
 }
 
@@ -32,11 +32,12 @@ export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
 
 async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]">["params"] }) {
   const { slug } = await params;
-  const { c, href } = await getContent();
+  const { c, href, lang } = await getContent();
+  const posts = getPosts(lang);
   const t = c.ui.blog;
-  const post = c.posts.find((x) => x.slug === slug);
+  const post = posts.find((x) => x.slug === slug);
   if (!post) notFound();
-  const related = c.posts.filter((p) => p.slug !== slug).slice(0, 3);
+  const related = posts.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
     <>
@@ -67,16 +68,18 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
             <div className="absolute inset-0 bg-grid opacity-50" />
           </div>
 
-          <p className="mt-10 text-xl font-medium leading-relaxed text-ink">{post.excerpt}</p>
-          <div className="mt-6 space-y-6 text-[17px] leading-[1.85] text-ink/75">
-            {post.body.map((para, k) => (
-              <p key={k}>{para}</p>
-            ))}
+          {/* Imported posts are written in English. */}
+          <div lang="en" className="mt-10 space-y-5 text-[17px] leading-[1.85] text-ink/75">
+            {post.blocks.map((b, k) =>
+              b.t === "h" ? (
+                <h2 key={k} className="pt-4 text-2xl font-bold leading-snug text-ink">{b.x}</h2>
+              ) : b.t === "li" ? (
+                <p key={k} className="border-l-2 border-sky pl-4">{b.x}</p>
+              ) : (
+                <p key={k}>{b.x}</p>
+              )
+            )}
           </div>
-
-          <blockquote className="mt-10 rounded-[24px] border-l-4 border-lime bg-ink p-8 font-display text-xl font-medium leading-relaxed text-white">
-            &ldquo;{t.quote}&rdquo;
-          </blockquote>
 
           <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[24px] bg-mist p-8 sm:flex-row sm:items-center">
             <div>

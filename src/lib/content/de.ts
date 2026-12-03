@@ -18,7 +18,7 @@ export const de: Content = {
 
   services: [
     {
-      slug: "seo",
+      slug: "seo-agentur",
       title: "Suchmaschinenoptimierung",
       short: "Mehr Sichtbarkeit bei Google und hochwertiger, relevanter Traffic.",
       description:
@@ -27,7 +27,7 @@ export const de: Content = {
       deliverables: ["Keyword-Recherche", "Technische SEO-Optimierung", "On-Page-Optimierung", "Leistungsbericht"],
     },
     {
-      slug: "social-media",
+      slug: "social-media-agentur",
       title: "Social-Media-Management",
       short: "Bedeutungsvolle Interaktionen mit Ihrer Zielgruppe auf jeder Plattform.",
       description:
@@ -36,7 +36,7 @@ export const de: Content = {
       deliverables: ["Redaktionsplan", "Gestaltete Beiträge", "Interaktion mit der Zielgruppe", "Monatliche Auswertung"],
     },
     {
-      slug: "ppc",
+      slug: "google-ads-agentur",
       title: "PPC-Marketing",
       short: "Zahlen Sie nur, wenn jemand klickt – für gezielten Traffic.",
       description:
@@ -45,7 +45,7 @@ export const de: Content = {
       deliverables: ["Kampagnen-Einrichtung", "Anzeigentexte & Creatives", "Gebotsmanagement", "Leistungsbericht"],
     },
     {
-      slug: "web-development",
+      slug: "webentwicklung-agentur",
       title: "Webdesign & Entwicklung",
       short: "Moderne, schnelle Websites, die Kunden gewinnen.",
       description:
@@ -54,7 +54,7 @@ export const de: Content = {
       deliverables: ["Website-Design", "Entwicklung & Launch", "Geschwindigkeitsoptimierung", "Laufende Wartung"],
     },
     {
-      slug: "app-development",
+      slug: "app-entwicklung-agentur",
       title: "App-Entwicklung",
       short: "Mobile Apps, die Ihr Unternehmen direkt zu Ihren Kunden bringen.",
       description:
@@ -72,7 +72,7 @@ export const de: Content = {
       deliverables: ["Content-Plan", "Geschriebene Artikel", "Veröffentlichung im Blog", "Content-Optimierung"],
     },
     {
-      slug: "link-building",
+      slug: "linkaufbau",
       title: "Linkaufbau",
       short: "Das unverzichtbare Element für die Autorität Ihrer Website.",
       description:
@@ -81,7 +81,7 @@ export const de: Content = {
       deliverables: ["Linkstrategie", "Outreach & Platzierungen", "Backlink-Monitoring", "Leistungsbericht"],
     },
     {
-      slug: "local-seo",
+      slug: "google-business-profile-optimierung",
       title: "Google Unternehmensprofil",
       short: "Werden Sie von Kunden in Ihrer Nähe gefunden.",
       description:
@@ -197,65 +197,6 @@ export const de: Content = {
         { title: "Neue Website", text: "Eine moderne, responsive Website, die Besucher zu Anfragen macht." },
         { title: "Lokale Sichtbarkeit", text: "Ein vollständiges Google Unternehmensprofil, damit Kunden in der Nähe das Unternehmen finden." },
         { title: "Laufende Werbung", text: "Betreute Kampagnen und regelmäßige Berichte, damit das Wachstum auf Kurs bleibt." },
-      ],
-    },
-  ],
-
-  posts: [
-    {
-      slug: "seo-in-the-age-of-ai-overviews",
-      title: "SEO im Zeitalter der KI-Übersichten: Was noch funktioniert",
-      excerpt: "KI-Antworten kosten Klicks. So bleiben Sie sichtbar, werden zitiert und steigern weiter Ihren organischen Traffic.",
-      category: "SEO",
-      readTime: "7 Min. Lesezeit",
-      author: "TECH Codence Team",
-      body: [
-        "Die Suche hat sich in den letzten zwei Jahren stärker verändert als im ganzen Jahrzehnt davor. KI-Übersichten und Antworten im Assistenten-Stil stehen bei immer mehr Suchanfragen über den klassischen zehn blauen Links.",
-        "Die gute Nachricht: Die Grundlagen zählen weiterhin. Seiten, die technisch sauber, klar strukturiert und wirklich hilfreich sind, werden von KI-Systemen bevorzugt zitiert.",
-        "Sammeln Sie die Fragen, die Ihre Kunden in jeder Phase stellen, und beantworten Sie jede direkt in den ersten zwei Sätzen eines Abschnitts. Untermauern Sie die Antwort mit Daten, Beispielen und Schema-Markup, damit Maschinen sie zuverlässig verstehen.",
-        "Bauen Sie außerdem Erwähnungen Ihrer Marke außerhalb Ihrer eigenen Website auf. Bewertungen, Podcasts, Branchenübersichten und digitale PR liefern die Signale, mit denen KI-Assistenten entscheiden, wen sie empfehlen.",
-      ],
-    },
-    {
-      slug: "google-ads-budget-guide",
-      title: "So investieren Sie Ihre ersten 1.000 € in Google Ads (ohne Geld zu verschwenden)",
-      excerpt: "Ein praktischer Schritt-für-Schritt-Leitfaden für profitable Suchkampagnen mit kleinem Budget.",
-      category: "PPC",
-      readTime: "9 Min. Lesezeit",
-      author: "TECH Codence Team",
-      body: [
-        "Kleine Budgets bestrafen breites Targeting. Konzentrieren Sie sich zuerst: eine Leistung mit hoher Kaufabsicht, ein Standort und eine enge Auswahl an Keywords mit exakter und Wortgruppen-Übereinstimmung.",
-        "Stellen Sie vor dem Start sicher, dass das Conversion-Tracking für Anrufe, Formulare und WhatsApp-Klicks funktioniert. Ohne Tracking arbeitet die automatische Gebotsstrategie im Blindflug.",
-        "Nutzen Sie die ersten zwei Wochen zum Lernen. Fügen Sie täglich auszuschließende Keywords hinzu, pausieren Sie Keywords, die Budget ohne Conversions verbrauchen, und testen Sie zwei Überschriften für Ihre Landingpage.",
-        "Ab etwa 30 Conversions können Sie auf Ziel-CPA-Gebote umstellen und schrittweise erweitern – immer nur eine neue Anzeigengruppe auf einmal.",
-      ],
-    },
-    {
-      slug: "local-seo-checklist",
-      title: "Die Local-SEO-Checkliste für Unternehmen mit mehreren Standorten",
-      excerpt: "Alles, was Sie brauchen, um in jeder Stadt bei Google Maps zu ranken – in einer Checkliste.",
-      category: "Lokales SEO",
-      readTime: "6 Min. Lesezeit",
-      author: "TECH Codence Team",
-      body: [
-        "Lokale Rankings hängen von drei Faktoren ab: Relevanz, Entfernung und Bekanntheit. Ihren Standort können Sie nicht verschieben – die anderen beiden Faktoren aber beeinflussen.",
-        "Jeder Standort braucht ein eigenes, vollständig ausgefülltes Google Unternehmensprofil mit passenden Kategorien, Leistungen, Fotos und wöchentlichen Beiträgen.",
-        "Erstellen Sie für jeden Standort eine eigene Landingpage mit individuellen Inhalten, eingebetteter Karte, lokalen Bewertungen und LocalBusiness-Schema.",
-        "Bitten Sie jeden zufriedenen Kunden um eine Bewertung und antworten Sie auf alle – positive wie negative – innerhalb von 48 Stunden.",
-      ],
-    },
-    {
-      slug: "core-web-vitals-conversions",
-      title: "Warum eine schnellere Website Ihr günstigster Conversion-Gewinn ist",
-      excerpt: "Eine Sekunde weniger Ladezeit bringt oft mehr Conversions als ein Redesign. Hier fangen Sie an.",
-      category: "Webdesign",
-      readTime: "5 Min. Lesezeit",
-      author: "TECH Codence Team",
-      body: [
-        "Jede zusätzliche Sekunde Ladezeit kostet Besucher – und wer warten muss, kauft seltener.",
-        "Beginnen Sie mit den Bildern: moderne Formate, die richtige Größe und Lazy Loading für alles unterhalb des sichtbaren Bereichs.",
-        "Prüfen Sie danach Skripte von Drittanbietern. Chat-Widgets, Heatmaps und alte Tracking-Pixel verursachen oft sekundenlange Verzögerungen.",
-        "Setzen Sie schließlich auf ein modernes Framework oder ein gut abgestimmtes Hosting mit Edge-Caching. Der Effekt auf SEO und Conversions ist erheblich.",
       ],
     },
   ],

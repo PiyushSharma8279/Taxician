@@ -30,7 +30,7 @@ export default function Strategy() {
             dark
             align="left"
             eyebrow={t.eyebrow}
-            title={<Hl t={t.title} className="text-gradient-lime" />}
+            title={<Hl t={t.title} className="text-gradient-accent" />}
             text={t.text}
           />
 
@@ -44,7 +44,7 @@ export default function Strategy() {
                 transition={{ delay: 0.1 + k * 0.12 }}
                 className="flex gap-5 rounded-2xl border border-white/10 bg-white/5 p-5"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-lime font-display text-sm font-bold text-ink">0{k + 1}</span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent font-display text-sm font-bold text-ink">0{k + 1}</span>
                 <div>
                   <p className="font-semibold">{b.title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-white/60">{b.text}</p>
@@ -60,7 +60,7 @@ export default function Strategy() {
               { icon: LineChart, t: t.chips[2] },
             ].map(({ icon: Icon, t: label }) => (
               <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm font-medium">
-                <Icon className="h-5 w-5 shrink-0 text-lime" /> {label}
+                <Icon className="h-5 w-5 shrink-0 text-accent" /> {label}
               </div>
             ))}
           </div>
@@ -86,19 +86,19 @@ export default function Strategy() {
                   className="flex items-center justify-between py-4"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 font-display text-sm font-bold text-lime">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 font-display text-sm font-bold text-accent">
                       #{r.pos}
                     </span>
                     <span className="text-sm text-white/85">{r.k}</span>
                   </div>
-                  <span className="rounded-full bg-lime/15 px-2.5 py-1 text-xs font-semibold text-lime">▲ {r.change}</span>
+                  <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">▲ {r.change}</span>
                 </motion.div>
               ))}
             </div>
           </div>
 
           <div className="mt-6">
-            <Button href={href("/services/link-building")} variant="lime">
+            <Button href={href("/services/link-building")} variant="accent">
               {t.details}
             </Button>
           </div>

@@ -41,7 +41,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={state !== "idle"}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink transition hover:bg-lime-600 disabled:opacity-80"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-accent-600 disabled:opacity-80"
         >
           {state === "done" ? (
             <>

@@ -34,7 +34,7 @@ export default async function Services({ limit, showHeading = true }: { limit?: 
             <Reveal key={s.slug} delay={(k % 3) * 0.08}>
               <Link
                 href={href(`/services/${s.slug}`)}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-[0_30px_70px_-25px_rgba(108,71,255,0.45)]"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-[0_30px_70px_-25px_rgba(11,99,229,0.45)]"
               >
                 <div className="absolute inset-0 bg-ink opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand/0 blur-3xl transition-all duration-500 group-hover:bg-brand/50" />
@@ -61,9 +61,9 @@ export default async function Services({ limit, showHeading = true }: { limit?: 
                     </span>
                   ))}
                 </div>
-                <span className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors group-hover:text-lime">
+                <span className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors group-hover:text-accent">
                   {c.ui.learnMore}
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-50 transition-all duration-300 group-hover:rotate-45 group-hover:bg-lime group-hover:text-ink">
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-50 transition-all duration-300 group-hover:rotate-45 group-hover:bg-accent group-hover:text-ink">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </span>

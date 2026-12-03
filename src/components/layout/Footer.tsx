@@ -29,7 +29,7 @@ export default async function Footer() {
         <div className="flex flex-col gap-8 border-b border-white/10 py-14 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <h3 className="text-3xl font-bold leading-tight sm:text-4xl">
-              <Hl t={t.newsletterTitle} className="text-gradient-lime" />
+              <Hl t={t.newsletterTitle} className="text-gradient-accent" />
             </h3>
             <p className="mt-3 text-white/60">{t.newsletterText}</p>
           </div>
@@ -46,7 +46,9 @@ export default async function Footer() {
                   key={s.name}
                   href={s.href}
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-lime hover:bg-lime hover:text-ink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-accent hover:bg-accent hover:text-ink"
                 >
                   <SocialIcon name={s.name} />
                 </a>
@@ -59,7 +61,7 @@ export default async function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-white/60">
               {company.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="transition hover:text-lime">
+                  <Link href={l.href} className="transition hover:text-accent">
                     {l.label}
                   </Link>
                 </li>
@@ -72,7 +74,7 @@ export default async function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-white/60">
               {c.services.slice(0, 6).map((s) => (
                 <li key={s.slug}>
-                  <Link href={href(`/services/${s.slug}`)} className="transition hover:text-lime">
+                  <Link href={href(`/services/${s.slug}`)} className="transition hover:text-accent">
                     {s.title}
                   </Link>
                 </li>
@@ -86,11 +88,11 @@ export default async function Footer() {
                 <h4 className="text-base font-semibold">{fill(t.office, { country: c.offices[o.key].country })}</h4>
                 <ul className="mt-4 space-y-3 text-sm text-white/70">
                   <li className="flex gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime" /> {o.address}, {c.offices[o.key].country}
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> {o.address}, {c.offices[o.key].country}
                   </li>
                   <li>
-                    <a href={tel(o.phone)} className="flex gap-3 hover:text-lime">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-lime" /> {o.phone}
+                    <a href={tel(o.phone)} className="flex gap-3 hover:text-accent">
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> {o.phone}
                     </a>
                   </li>
                 </ul>
@@ -98,13 +100,13 @@ export default async function Footer() {
             ))}
             <ul className="space-y-3 text-sm text-white/70">
               <li>
-                <a href={`mailto:${site.email}`} className="flex gap-3 hover:text-lime">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-lime" /> {site.email}
+                <a href={`mailto:${site.email}`} className="flex gap-3 hover:text-accent">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> {site.email}
                 </a>
               </li>
               <li>
-                <a href={tel(site.usaPhone)} className="flex gap-3 hover:text-lime">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-lime" /> USA: {site.usaPhone}
+                <a href={tel(site.usaPhone)} className="flex gap-3 hover:text-accent">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> USA: {site.usaPhone}
                 </a>
               </li>
             </ul>
@@ -119,13 +121,13 @@ export default async function Footer() {
         <div className="container-x relative flex flex-col items-center justify-between gap-3 pb-6 text-xs text-white/50 sm:flex-row">
           <p>{t.copyright}</p>
           <div className="flex flex-wrap justify-center gap-6">
-            <Link href={href("/terms")} className="hover:text-lime">
+            <Link href={href("/terms")} className="hover:text-accent">
               {t.terms}
             </Link>
-            <Link href={href("/privacy-policy")} className="hover:text-lime">
+            <Link href={href("/privacy-policy")} className="hover:text-accent">
               {t.privacy}
             </Link>
-            <Link href={href("/contact")} className="inline-flex items-center gap-1 hover:text-lime">
+            <Link href={href("/contact")} className="inline-flex items-center gap-1 hover:text-accent">
               {t.contact} <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>

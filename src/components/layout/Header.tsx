@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
-import { locales, switchLang } from "@/lib/i18n";
+import { locales, stripLang, switchLang } from "@/lib/i18n";
 import { useContent } from "@/components/LangProvider";
 import Logo from "@/components/ui/Logo";
 
@@ -31,7 +31,7 @@ function LangSwitch({ className = "" }: { className?: string }) {
 
 export default function Header() {
   const pathname = usePathname();
-  const { lang, c, href } = useContent();
+  const { c, href } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileServices, setMobileServices] = useState(false);
@@ -56,7 +56,11 @@ export default function Header() {
     { label: c.nav.blog, href: href("/blog") },
     { label: c.nav.contact, href: href("/contact") },
   ];
-  const isActive = (h: string) => (h === `/${lang}` ? pathname === h : pathname.startsWith(h));
+  const isActive = (h: string) => {
+    const current = stripLang(pathname);
+    const target = stripLang(h);
+    return target === "/" ? current === "/" : current.startsWith(target);
+  };
   const t = c.ui.header;
 
   return (
@@ -99,10 +103,10 @@ export default function Header() {
                     <div className="relative flex flex-col justify-between overflow-hidden bg-ink p-6 text-white">
                       <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/50 blur-3xl" />
                       <div className="relative">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-lime">{t.auditEyebrow}</p>
+                        <p className="text-xs font-semibold uppercase tracking-widest text-accent">{t.auditEyebrow}</p>
                         <p className="mt-2 font-display text-lg font-semibold leading-snug">{t.auditTitle}</p>
                       </div>
-                      <Link href={href("/#audit")} className="relative mt-6 inline-flex items-center gap-1 text-sm font-semibold text-lime">
+                      <Link href={href("/#audit")} className="relative mt-6 inline-flex items-center gap-1 text-sm font-semibold text-accent">
                         {t.auditLink} <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -130,7 +134,7 @@ export default function Header() {
             className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-ink py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white transition hover:bg-brand xl:inline-flex"
           >
             {t.cta}
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-lime text-ink transition-transform duration-300 group-hover:rotate-45">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-ink transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>

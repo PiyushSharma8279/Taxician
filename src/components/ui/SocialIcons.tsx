@@ -27,9 +27,8 @@ export function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) 
 }
 
 export const socials: { name: SocialName; href: string; label: string }[] = [
-  { name: "facebook", href: "#", label: "Facebook" },
-  { name: "instagram", href: "#", label: "Instagram" },
-  { name: "linkedin", href: "#", label: "LinkedIn" },
-  { name: "x", href: "#", label: "X" },
-  { name: "youtube", href: "#", label: "YouTube" },
+  { name: "linkedin", href: "https://www.linkedin.com/company/techcodence/", label: "LinkedIn" },
+  { name: "instagram", href: "https://www.instagram.com/techcodence/", label: "Instagram" },
+  { name: "x", href: "https://twitter.com/techcodence", label: "X" },
+  { name: "facebook", href: "https://www.facebook.com/techcodence/", label: "Facebook" },
 ];

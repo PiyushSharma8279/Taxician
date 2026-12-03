@@ -30,30 +30,14 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(135deg, #0a0a1f 0%, #1c1c45 55%, #6c47ff 130%)",
+          background: "linear-gradient(135deg, #0a1330 0%, #14255c 55%, #0b63e5 130%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: 20,
-              background: "linear-gradient(135deg, #6c47ff, #3ec7ff)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 17l5-5 4 4 8-9" />
-              <path d="M15 7h5v5" />
-            </svg>
-          </div>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 800 }}>
-            TECH Codence<span style={{ color: "#c6f65a" }}>.</span>
+            TECH Codence®
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -62,7 +46,7 @@ export default async function OpengraphImage() {
         </div>
         <div style={{ display: "flex", gap: 16 }}>
           {t.chips.map((chip) => (
-            <div key={chip} style={{ padding: "12px 24px", borderRadius: 999, background: "#c6f65a", color: "#0a0a1f", fontSize: 24, fontWeight: 700 }}>
+            <div key={chip} style={{ padding: "12px 24px", borderRadius: 999, background: "#22d3ff", color: "#0a1330", fontSize: 24, fontWeight: 700 }}>
               {chip}
             </div>
           ))}

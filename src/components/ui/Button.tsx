@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-type Variant = "primary" | "lime" | "outline" | "outline-light" | "dark";
+type Variant = "primary" | "accent" | "outline" | "outline-light" | "dark";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-600 shadow-[0_10px_30px_-10px_rgba(108,71,255,0.7)]",
-  lime: "bg-lime text-ink hover:bg-lime-600 shadow-[0_10px_30px_-10px_rgba(198,246,90,0.6)]",
+  primary: "bg-brand text-white hover:bg-brand-600 shadow-[0_10px_30px_-10px_rgba(11,99,229,0.7)]",
+  accent: "bg-accent text-ink hover:bg-accent-600 shadow-[0_10px_30px_-10px_rgba(198,246,90,0.6)]",
   dark: "bg-ink text-white hover:bg-ink-3",
   outline: "border border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-white",
   "outline-light": "border border-white/25 text-white hover:bg-white hover:text-ink",

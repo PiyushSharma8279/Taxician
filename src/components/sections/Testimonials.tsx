@@ -8,7 +8,7 @@ import Hl from "@/components/ui/Hl";
 import { intlLocale } from "@/lib/i18n";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const gradients = ["from-brand to-sky", "from-coral to-[#ffd36b]", "from-lime-600 to-[#7cf0c5]", "from-[#ff5fa2] to-brand"];
+const gradients = ["from-brand to-sky", "from-coral to-[#ffd36b]", "from-accent-600 to-[#5ee7ff]", "from-[#ff5fa2] to-brand"];
 
 export default function Testimonials() {
   const { c, lang } = useContent();
@@ -38,12 +38,12 @@ export default function Testimonials() {
         <SectionHeading
           dark
           eyebrow={tt.eyebrow}
-          title={<Hl t={tt.title} className="text-gradient-lime" />}
+          title={<Hl t={tt.title} className="text-gradient-accent" />}
         />
 
         <div className="mx-auto mt-14 max-w-4xl">
           <div className="glass relative rounded-[32px] p-8 sm:p-12">
-            <Quote className="absolute right-8 top-8 h-16 w-16 fill-lime/10 text-lime/20" />
+            <Quote className="absolute right-8 top-8 h-16 w-16 fill-accent/10 text-accent/20" />
             <AnimatePresence mode="wait">
               <motion.div
                 key={i}
@@ -54,7 +54,7 @@ export default function Testimonials() {
               >
                 <div className="flex gap-1">
                   {Array.from({ length: 5 }).map((_, k) => (
-                    <Star key={k} className="h-5 w-5 fill-lime text-lime" />
+                    <Star key={k} className="h-5 w-5 fill-accent text-accent" />
                   ))}
                 </div>
                 <p className="mt-6 font-display text-xl font-medium leading-relaxed text-white/90 sm:text-2xl">&ldquo;{t.quote}&rdquo;</p>
@@ -80,7 +80,7 @@ export default function Testimonials() {
                   key={x.name}
                   onClick={() => setI(k)}
                   aria-label={`${tt.show} ${x.name}`}
-                  className={`h-2.5 rounded-full transition-all duration-500 ${k === i ? "w-10 bg-lime" : "w-2.5 bg-white/25 hover:bg-white/50"}`}
+                  className={`h-2.5 rounded-full transition-all duration-500 ${k === i ? "w-10 bg-accent" : "w-2.5 bg-white/25 hover:bg-white/50"}`}
                 />
               ))}
             </div>
@@ -95,7 +95,7 @@ export default function Testimonials() {
               <button
                 onClick={() => setI((v) => (v + 1) % n)}
                 aria-label={tt.next}
-                className="grid h-12 w-12 place-items-center rounded-full bg-lime text-ink transition hover:bg-white"
+                className="grid h-12 w-12 place-items-center rounded-full bg-accent text-ink transition hover:bg-white"
               >
                 <ArrowRight className="h-5 w-5" />
               </button>
@@ -111,7 +111,7 @@ export default function Testimonials() {
             { v: "10+", l: tt.stats[3] },
           ].map((s) => (
             <div key={s.l} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="font-display text-2xl font-bold text-lime">{s.v}</p>
+              <p className="font-display text-2xl font-bold text-accent">{s.v}</p>
               <p className="mt-1 text-xs text-white/55">{s.l}</p>
             </div>
           ))}

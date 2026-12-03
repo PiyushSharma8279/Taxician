@@ -33,7 +33,7 @@ export default async function WhyUs() {
         <div className="space-y-4">
           {c.whyUs.map((w, k) => (
             <Reveal key={w.title} delay={k * 0.06}>
-              <div className="group flex items-start gap-6 rounded-[24px] border border-line bg-white p-6 transition-all duration-500 hover:border-brand/30 hover:shadow-[0_25px_60px_-30px_rgba(108,71,255,0.5)] sm:p-7">
+              <div className="group flex items-start gap-6 rounded-[24px] border border-line bg-white p-6 transition-all duration-500 hover:border-brand/30 hover:shadow-[0_25px_60px_-30px_rgba(11,99,229,0.5)] sm:p-7">
                 <span className="font-display text-3xl font-extrabold text-ink/10 transition-colors group-hover:text-brand">
                   0{k + 1}
                 </span>
@@ -41,7 +41,7 @@ export default async function WhyUs() {
                   <h3 className="text-lg font-bold">{w.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{w.text}</p>
                 </div>
-                <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mist text-brand transition-all duration-500 group-hover:bg-lime group-hover:text-ink sm:grid">
+                <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mist text-brand transition-all duration-500 group-hover:bg-accent group-hover:text-ink sm:grid">
                   <w.icon className="h-5 w-5" />
                 </span>
               </div>

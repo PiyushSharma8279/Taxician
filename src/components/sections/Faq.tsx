@@ -9,7 +9,7 @@ import Hl from "@/components/ui/Hl";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 
-export default function Faq() {
+export default function Faq({ items }: { items?: { q: string; a: string }[] }) {
   const { c, href } = useContent();
   const t = c.ui.faq;
   const [open, setOpen] = useState<number | null>(0);
@@ -25,16 +25,16 @@ export default function Faq() {
             text={t.text}
           />
           <div className="mt-10 rounded-[28px] bg-ink p-8 text-white">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-lime text-ink">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-ink">
               <MessageCircle className="h-6 w-6" />
             </span>
             <h3 className="mt-5 text-xl font-bold">{t.stillTitle}</h3>
             <p className="mt-2 text-sm text-white/60">{t.stillText}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Button href={href("/contact")} variant="lime">
+              <Button href={href("/contact")} variant="accent">
                 {t.ask}
               </Button>
-              <a href={tel(site.phone)} className="text-sm font-semibold text-white/80 hover:text-lime">
+              <a href={tel(site.phone)} className="text-sm font-semibold text-white/80 hover:text-accent">
                 {site.phone}
               </a>
             </div>
@@ -42,13 +42,13 @@ export default function Faq() {
         </div>
 
         <div className="space-y-4">
-          {c.faqs.map((f, k) => {
+          {(items ?? c.faqs).map((f, k) => {
             const isOpen = open === k;
             return (
               <div
                 key={f.q}
                 className={`overflow-hidden rounded-[22px] border bg-white transition-all duration-300 ${
-                  isOpen ? "border-brand/30 shadow-[0_20px_50px_-25px_rgba(108,71,255,0.45)]" : "border-line"
+                  isOpen ? "border-brand/30 shadow-[0_20px_50px_-25px_rgba(11,99,229,0.45)]" : "border-line"
                 }`}
               >
                 <button onClick={() => setOpen(isOpen ? null : k)} className="flex w-full items-center justify-between gap-6 p-6 text-left">
