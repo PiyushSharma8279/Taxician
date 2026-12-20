@@ -41,22 +41,22 @@ export type OfficeKey = (typeof offices)[number]["key"];
 export const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;
 
 export const serviceMeta = {
-  "seo-agentur": { icon: Search, color: "from-brand to-[#049fee]" },
-  "social-media-agentur": { icon: Share2, color: "from-[#ff5fa2] to-[#049fee]" },
+  "seo-agentur": { icon: Search, color: "from-brand to-[#a77bff]" },
+  "social-media-agentur": { icon: Share2, color: "from-[#ff5fa2] to-[#a77bff]" },
   "google-ads-agentur": { icon: Target, color: "from-coral to-[#ffb36b]" },
-  "webentwicklung-agentur": { icon: CodeXml, color: "from-brand to-[#00d4ff]" },
-  "app-entwicklung-agentur": { icon: Smartphone, color: "from-[#00d4ff] to-[#5ee7ff]" },
-  "content-writing": { icon: PenTool, color: "from-accent-600 to-[#5ee7ff]" },
+  "webentwicklung-agentur": { icon: CodeXml, color: "from-brand to-[#3ec7ff]" },
+  "app-entwicklung-agentur": { icon: Smartphone, color: "from-[#3ec7ff] to-[#7cf0c5]" },
+  "content-writing": { icon: PenTool, color: "from-accent-600 to-[#7cf0c5]" },
   "linkaufbau": { icon: Link2, color: "from-[#ffb36b] to-coral" },
-  "google-business-profile-optimierung": { icon: MapPin, color: "from-[#5ee7ff] to-[#00d4ff]" },
+  "google-business-profile-optimierung": { icon: MapPin, color: "from-[#7cf0c5] to-[#3ec7ff]" },
 } satisfies Record<string, { icon: LucideIcon; color: string }>;
 export type ServiceSlug = keyof typeof serviceMeta;
 export const serviceSlugs = Object.keys(serviceMeta) as ServiceSlug[];
 
 export const projectMeta = {
-  "community-engagement": { gradient: "from-[#0b63e5] via-[#0884ec] to-[#00d4ff]", services: ["social-media-agentur", "content-writing", "google-ads-agentur"] },
+  "community-engagement": { gradient: "from-[#6c47ff] via-[#8a6bff] to-[#3ec7ff]", services: ["social-media-agentur", "content-writing", "google-ads-agentur"] },
   "traffic-management": { gradient: "from-[#ff7a59] via-[#ff9f6b] to-[#ffd36b]", services: ["seo-agentur", "google-ads-agentur", "linkaufbau"] },
-  "revenue-growth": { gradient: "from-[#0a1330] via-[#13267a] to-[#0b63e5]", services: ["webentwicklung-agentur", "google-business-profile-optimierung", "google-ads-agentur"] },
+  "revenue-growth": { gradient: "from-[#0a0a1f] via-[#28286a] to-[#6c47ff]", services: ["webentwicklung-agentur", "google-business-profile-optimierung", "google-ads-agentur"] },
 } satisfies Record<string, { gradient: string; services: ServiceSlug[] }>;
 export type ProjectSlug = keyof typeof projectMeta;
 export const projectSlugs = Object.keys(projectMeta) as ProjectSlug[];

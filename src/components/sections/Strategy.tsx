@@ -98,7 +98,7 @@ export default function Strategy() {
           </div>
 
           <div className="mt-6">
-            <Button href={href("/services/link-building")} variant="accent">
+            <Button href={href("/services/linkaufbau")} variant="accent">
               {t.details}
             </Button>
           </div>

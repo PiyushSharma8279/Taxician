@@ -104,7 +104,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand py-4 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(11,99,229,0.7)] transition hover:bg-brand-600 disabled:opacity-70"
+        className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand py-4 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(108,71,255,0.7)] transition hover:bg-brand-600 disabled:opacity-70"
       >
         {state === "loading" ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
         {t.send}

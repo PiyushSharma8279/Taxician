@@ -48,7 +48,7 @@ export default function Faq({ items }: { items?: { q: string; a: string }[] }) {
               <div
                 key={f.q}
                 className={`overflow-hidden rounded-[22px] border bg-white transition-all duration-300 ${
-                  isOpen ? "border-brand/30 shadow-[0_20px_50px_-25px_rgba(11,99,229,0.45)]" : "border-line"
+                  isOpen ? "border-brand/30 shadow-[0_20px_50px_-25px_rgba(108,71,255,0.45)]" : "border-line"
                 }`}
               >
                 <button onClick={() => setOpen(isOpen ? null : k)} className="flex w-full items-center justify-between gap-6 p-6 text-left">

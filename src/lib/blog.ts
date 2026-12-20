@@ -5,7 +5,7 @@ import raw from "@/lib/content/blog.json";
 
 export type Block = { t: string; x: string };
 
-const gradients = ["from-brand to-sky", "from-ink to-brand", "from-[#1414c8] to-[#049fee]", "from-[#0884ec] to-accent"];
+const gradients = ["from-brand to-sky", "from-ink to-brand", "from-[#6c47ff] to-[#a77bff]", "from-[#8a6bff] to-accent"];
 
 const categoryOf = (title: string) =>
   /local seo|roofer/i.test(title) ? "Local SEO"

@@ -19,7 +19,7 @@ export default function AuditForm() {
   return (
     <section id="audit" className="relative scroll-mt-28 py-20">
       <div className="container-x">
-        <Reveal className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-brand via-[#7b5cff] to-[#00d4ff] p-8 text-white sm:p-12 lg:p-14">
+        <Reveal className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-brand via-[#7b5cff] to-[#3ec7ff] p-8 text-white sm:p-12 lg:p-14">
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
           <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-white/20 blur-3xl" />
 

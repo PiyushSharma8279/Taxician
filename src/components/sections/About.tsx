@@ -38,7 +38,7 @@ export default async function About({ showStats = true }: { showStats?: boolean 
               </div>
             </div>
             <div className="flex flex-col gap-4 pt-12">
-              <div className="relative h-[200px] overflow-hidden rounded-[28px] bg-gradient-to-br from-accent to-[#5ee7ff] p-6">
+              <div className="relative h-[200px] overflow-hidden rounded-[28px] bg-gradient-to-br from-accent to-[#7cf0c5] p-6">
                 <Users className="h-10 w-10 text-ink" />
                 <p className="mt-6 font-display text-xl font-bold leading-tight text-ink">{t.clientsCard}</p>
               </div>

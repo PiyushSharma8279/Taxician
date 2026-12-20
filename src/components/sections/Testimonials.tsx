@@ -8,7 +8,7 @@ import Hl from "@/components/ui/Hl";
 import { intlLocale } from "@/lib/i18n";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const gradients = ["from-brand to-sky", "from-coral to-[#ffd36b]", "from-accent-600 to-[#5ee7ff]", "from-[#ff5fa2] to-brand"];
+const gradients = ["from-brand to-sky", "from-coral to-[#ffd36b]", "from-accent-600 to-[#7cf0c5]", "from-[#ff5fa2] to-brand"];
 
 export default function Testimonials() {
   const { c, lang } = useContent();

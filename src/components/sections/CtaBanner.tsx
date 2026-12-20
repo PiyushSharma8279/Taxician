@@ -13,7 +13,7 @@ export default async function CtaBanner() {
         <Reveal className="relative overflow-hidden rounded-[36px] bg-accent px-8 py-14 sm:px-14 lg:py-20">
           <div className="pointer-events-none absolute inset-0 bg-grid-dark" />
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 animate-spin-slow rounded-full border-[40px] border-dashed border-ink/10" />
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-60 w-60 rounded-full bg-[#5ee7ff] blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-60 w-60 rounded-full bg-[#7cf0c5] blur-3xl" />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>

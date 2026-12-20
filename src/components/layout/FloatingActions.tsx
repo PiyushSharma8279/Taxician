@@ -40,7 +40,7 @@ export default function FloatingActions() {
             cy="24"
             r="22"
             fill="none"
-            stroke="#0b63e5"
+            stroke="#6c47ff"
             strokeWidth="2.5"
             strokeDasharray={c}
             strokeDashoffset={c * (1 - progress)}

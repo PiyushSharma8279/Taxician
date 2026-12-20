@@ -28,7 +28,7 @@ export default async function Pricing() {
                 <div
                   className={`relative flex h-full flex-col overflow-hidden rounded-[30px] p-8 transition-all duration-500 hover:-translate-y-2 sm:p-10 ${
                     pop
-                      ? "bg-ink text-white shadow-[0_40px_100px_-30px_rgba(11,99,229,0.7)]"
+                      ? "bg-ink text-white shadow-[0_40px_100px_-30px_rgba(108,71,255,0.7)]"
                       : "border border-line bg-white hover:shadow-[0_30px_70px_-30px_rgba(10,10,31,0.3)]"
                   }`}
                 >
