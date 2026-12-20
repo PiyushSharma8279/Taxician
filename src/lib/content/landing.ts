@@ -112,12 +112,10 @@ export function getLanding(slug: string, lang: Lang) {
     searchTitle: de ? "Beispiele für Suchanfragen" : "Example searches",
     faqs: de
       ? [
-          { q: `Was kostet SEO ${where}?`, a: "Unsere SEO-Pakete beginnen bei 259 € pro Monat (Bronze), Silver kostet 432 € und Gold 865 €. Die Mindestlieferzeit beträgt 6 Monate." },
           { q: "Wie lange dauert es, bis SEO wirkt?", a: "Meist mehrere Monate, abhängig von Wettbewerb, Alter der Website und den umgesetzten Maßnahmen." },
           { q: "Garantieren Sie Platz 1 bei Google?", a: "Nein. Rankings hängen von Faktoren ab, die niemand kontrolliert. Wir arbeiten transparent und berichten regelmäßig über die Entwicklung." },
         ]
       : [
-          { q: `What does SEO ${where} cost?`, a: "Our SEO plans start at €259 per month (Bronze); Silver is €432 and Gold €865. The minimum delivery period is 6 months." },
           { q: "How long until SEO works?", a: "Usually several months, depending on competition, the age of the site and the work done." },
           { q: "Do you guarantee position 1 on Google?", a: "No. Rankings depend on factors nobody controls. We work transparently and report progress regularly." },
         ],

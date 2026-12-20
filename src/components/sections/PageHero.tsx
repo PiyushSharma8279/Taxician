@@ -8,11 +8,14 @@ export default async function PageHero({
   highlight,
   text,
   crumbs,
+  compact = false,
 }: {
   title: string;
   highlight?: string;
   text?: string;
   crumbs: { label: string; href?: string }[];
+  /** Smaller heading for long H1s (city and industry pages). */
+  compact?: boolean;
 }) {
   const { c, href } = await getContent();
   return (
@@ -42,7 +45,9 @@ export default async function PageHero({
               </span>
             ))}
           </nav>
-          <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
+          <h1
+            className={`mx-auto mt-6 max-w-4xl font-extrabold leading-[1.08] ${compact ? "text-3xl sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl lg:text-6xl"}`}
+          >
             {title} {highlight && <span className="text-gradient-accent">{highlight}</span>}
           </h1>
           {text && <p className="mx-auto mt-6 max-w-2xl text-base text-white/65 sm:text-lg">{text}</p>}

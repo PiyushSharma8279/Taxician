@@ -29,7 +29,7 @@ export type Content = {
   langName: string;
   site: { tagline: string; about: string; metaTitle: string; metaDescription: string };
   offices: Record<OfficeKey, { country: string; city: string }>;
-  nav: { home: string; about: string; services: string; portfolio: string; pricing: string; blog: string; contact: string };
+  nav: { home: string; about: string; services: string; industries: string; locations: string; portfolio: string; pricing: string; blog: string; contact: string };
   services: ServiceText[];
   stats: string[];
   process: TT[];

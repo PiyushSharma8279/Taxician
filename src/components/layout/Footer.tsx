@@ -14,7 +14,6 @@ export default async function Footer() {
   const company = [
     { label: c.nav.about, href: href("/about") },
     { label: c.nav.portfolio, href: href("/portfolio") },
-    { label: c.nav.pricing, href: href("/pricing") },
     { label: c.nav.blog, href: href("/blog") },
     { label: c.nav.contact, href: href("/contact") },
   ];

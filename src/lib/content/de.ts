@@ -14,7 +14,7 @@ export const de: Content = {
     de: { country: "Deutschland", city: "Hamburg" },
     in: { country: "Indien", city: "Ghaziabad" },
   },
-  nav: { home: "Startseite", about: "Über uns", services: "Leistungen", portfolio: "Projekte", pricing: "Preise", blog: "Blog", contact: "Kontakt" },
+  nav: { home: "Startseite", about: "Über uns", services: "Leistungen", industries: "Branchen", locations: "Standorte", portfolio: "Projekte", pricing: "Preise", blog: "Blog", contact: "Kontakt" },
 
   services: [
     {

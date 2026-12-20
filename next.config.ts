@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
       ["/kontakt", "/contact"],
       ["/contact-us", "/contact"],
       ["/terms-conditions", "/terms"],
+      ["/thank-you", "/contact"],
+      // The pricing page was removed.
+      ["/pricing", "/contact"],
+      ["/en/pricing", "/en/contact"],
       ["/services/seo", "/services/seo-agentur"],
       ["/services/social-media", "/services/social-media-agentur"],
       ["/services/ppc", "/services/google-ads-agentur"],

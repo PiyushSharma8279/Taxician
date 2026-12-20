@@ -7,7 +7,7 @@ import { href, locales } from "@/lib/i18n";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: [string, number][] = [
     ["", 1],
-    ...["/about", "/services", "/pricing", "/portfolio", "/blog", "/contact", "/privacy-policy", "/terms"].map((p): [string, number] => [p, 0.8]),
+    ...["/about", "/services", "/portfolio", "/blog", "/contact", "/privacy-policy", "/terms"].map((p): [string, number] => [p, 0.8]),
     ...serviceSlugs.map((s): [string, number] => [`/services/${s}`, 0.9]),
     ...landingSlugs.map((s): [string, number] => [`/services/${s}`, 0.8]),
     ...projectSlugs.map((s): [string, number] => [`/portfolio/${s}`, 0.6]),

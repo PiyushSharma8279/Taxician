@@ -4,10 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowUpRight, MapPin, Building2 } from "lucide-react";
 import { locales, stripLang, switchLang } from "@/lib/i18n";
 import { useContent } from "@/components/LangProvider";
 import Logo from "@/components/ui/Logo";
+import { landings } from "@/lib/content/landing";
+
+type MenuKey = "services" | "industries" | "locations";
 
 function LangSwitch({ className = "" }: { className?: string }) {
   const pathname = usePathname();
@@ -31,10 +34,10 @@ function LangSwitch({ className = "" }: { className?: string }) {
 
 export default function Header() {
   const pathname = usePathname();
-  const { c, href } = useContent();
+  const { c, href, lang } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [mobileServices, setMobileServices] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState<MenuKey | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,19 +50,33 @@ export default function Header() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  const nav = [
-    { label: c.nav.home, href: href("/") },
+  const nav: { label: string; href: string; menu?: MenuKey; home?: boolean }[] = [
+    { label: c.nav.home, href: href("/"), home: true },
     { label: c.nav.about, href: href("/about") },
-    { label: c.nav.services, href: href("/services"), children: true },
+    { label: c.nav.services, href: href("/services"), menu: "services" },
+    { label: c.nav.industries, href: href("/services#industries"), menu: "industries" },
+    { label: c.nav.locations, href: href("/services#locations"), menu: "locations" },
     { label: c.nav.portfolio, href: href("/portfolio") },
-    { label: c.nav.pricing, href: href("/pricing") },
     { label: c.nav.blog, href: href("/blog") },
     { label: c.nav.contact, href: href("/contact") },
   ];
-  const isActive = (h: string) => {
-    const current = stripLang(pathname);
-    const target = stripLang(h);
+  const current = stripLang(pathname);
+  const landingKind = landings.find((l) => current === `/services/${l.slug}`)?.kind;
+  const isActive = (item: (typeof nav)[number]) => {
+    if (item.menu === "industries") return landingKind === "industry";
+    if (item.menu === "locations") return landingKind === "city";
+    if (item.menu === "services") return current.startsWith("/services") && !landingKind;
+    const target = stripLang(item.href);
     return target === "/" ? current === "/" : current.startsWith(target);
+  };
+  /** Links shown in the industry and location menus. */
+  const landingLinks = (kind: "industry" | "city") =>
+    landings
+      .filter((l) => l.kind === kind)
+      .map((l) => ({ slug: l.slug, label: l[lang].name, href: href(`/services/${l.slug}`) }));
+  const menus = {
+    industries: { links: landingLinks("industry"), icon: Building2, all: href("/services#industries") },
+    locations: { links: landingLinks("city"), icon: MapPin, all: href("/services#locations") },
   };
   const t = c.ui.header;
 
@@ -74,17 +91,18 @@ export default function Header() {
 
         <nav className="hidden items-center lg:flex">
           {nav.map((item) =>
-            item.children ? (
+            item.menu ? (
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-1 rounded-full px-2.5 py-2 text-[15px] font-medium transition xl:px-4 ${
-                    isActive(item.href) ? "text-brand" : "text-ink/80 hover:text-brand"
+                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[15px] font-medium transition xl:px-3.5 ${
+                    isActive(item) ? "text-brand" : "text-ink/80 hover:text-brand"
                   }`}
                 >
                   {item.label}
                   <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
                 </Link>
+                {item.menu === "services" ? (
                 <div className="invisible absolute left-1/2 top-full w-[700px] -translate-x-1/2 translate-y-3 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <div className="grid grid-cols-[1fr_220px] overflow-hidden rounded-3xl border border-line bg-white shadow-[0_30px_80px_-20px_rgba(10,10,31,0.25)]">
                     <div className="grid grid-cols-2 gap-1 p-3">
@@ -112,14 +130,17 @@ export default function Header() {
                     </div>
                   </div>
                 </div>
+                ) : (
+                  <MenuPanel {...menus[item.menu]} allLabel={lang === "de" ? `Alle ${item.label} ansehen` : `View all ${item.label.toLowerCase()}`} />
+                )}
               </div>
             ) : (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] font-medium transition xl:px-4 ${
-                  isActive(item.href) ? "text-brand" : "text-ink/80 hover:text-brand"
-                }`}
+                className={`relative whitespace-nowrap rounded-full px-2 py-2 text-[15px] font-medium transition xl:px-3.5 ${
+                  isActive(item) ? "text-brand" : "text-ink/80 hover:text-brand"
+                } ${item.home ? "hidden xl:block" : ""}`}
               >
                 {item.label}
               </Link>
@@ -170,27 +191,31 @@ export default function Header() {
               <LangSwitch className="mt-6 self-start" />
               <nav className="mt-4 flex flex-col">
                 {nav.map((item) =>
-                  item.children ? (
+                  item.menu ? (
                     <div key={item.href} className="border-b border-line">
-                      <button onClick={() => setMobileServices((v) => !v)} className="flex w-full items-center justify-between py-4 text-lg font-semibold">
+                      <button
+                        onClick={() => setMobileMenu((v) => (v === item.menu ? null : item.menu!))}
+                        aria-expanded={mobileMenu === item.menu}
+                        className={`flex w-full items-center justify-between py-4 text-lg font-semibold ${isActive(item) ? "text-brand" : ""}`}
+                      >
                         {item.label}
-                        <ChevronDown className={`h-5 w-5 transition ${mobileServices ? "rotate-180" : ""}`} />
+                        <ChevronDown className={`h-5 w-5 transition ${mobileMenu === item.menu ? "rotate-180" : ""}`} />
                       </button>
                       <AnimatePresence initial={false}>
-                        {mobileServices && (
+                        {mobileMenu === item.menu && (
                           <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
                             <div className="flex flex-col gap-1 pb-4">
-                              <Link href={item.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-semibold text-brand">
-                                {t.allServices}
-                              </Link>
-                              {c.services.map((s) => (
-                                <Link
-                                  key={s.slug}
-                                  href={href(`/services/${s.slug}`)}
-                                  onClick={() => setOpen(false)}
-                                  className="rounded-xl px-3 py-2 text-sm text-muted hover:bg-mist"
-                                >
-                                  {s.title}
+                              {item.menu === "services" && (
+                                <Link href={item.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-semibold text-brand">
+                                  {t.allServices}
+                                </Link>
+                              )}
+                              {(item.menu === "services"
+                                ? c.services.map((s) => ({ slug: s.slug, label: s.title, href: href(`/services/${s.slug}`) }))
+                                : menus[item.menu].links
+                              ).map((l) => (
+                                <Link key={l.slug} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm text-muted hover:bg-mist">
+                                  {l.label}
                                 </Link>
                               ))}
                             </div>
@@ -203,7 +228,7 @@ export default function Header() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className={`border-b border-line py-4 text-lg font-semibold ${isActive(item.href) ? "text-brand" : ""}`}
+                      className={`border-b border-line py-4 text-lg font-semibold ${isActive(item) ? "text-brand" : ""}`}
                     >
                       {item.label}
                     </Link>
@@ -222,5 +247,38 @@ export default function Header() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function MenuPanel({
+  links,
+  icon: Icon,
+  all,
+  allLabel,
+}: {
+  links: { slug: string; label: string; href: string }[];
+  icon: typeof MapPin;
+  all: string;
+  allLabel: string;
+}) {
+  return (
+    <div className="invisible absolute left-1/2 top-full w-[520px] -translate-x-1/2 translate-y-3 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+      <div className="overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-[0_30px_80px_-20px_rgba(10,10,31,0.25)]">
+        <div className="grid grid-cols-2 gap-1">
+          {links.map((l) => (
+            <Link key={l.slug} href={l.href} className="group/item flex items-center gap-3 rounded-2xl px-3 py-2.5 transition hover:bg-mist">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand transition group-hover/item:bg-brand group-hover/item:text-white">
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="text-sm font-semibold text-ink group-hover/item:text-brand">{l.label}</span>
+            </Link>
+          ))}
+        </div>
+        <Link href={all} className="mt-2 flex items-center justify-between rounded-2xl bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand">
+          {allLabel}
+          <ArrowUpRight className="h-4 w-4 text-accent" />
+        </Link>
+      </div>
+    </div>
   );
 }

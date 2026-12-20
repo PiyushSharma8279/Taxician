@@ -14,7 +14,7 @@ export const en: Content = {
     de: { country: "Germany", city: "Hamburg" },
     in: { country: "India", city: "Ghaziabad" },
   },
-  nav: { home: "Home", about: "About", services: "Services", portfolio: "Portfolio", pricing: "Pricing", blog: "Blog", contact: "Contact" },
+  nav: { home: "Home", about: "About", services: "Services", industries: "Industries", locations: "Locations", portfolio: "Portfolio", pricing: "Pricing", blog: "Blog", contact: "Contact" },
 
   services: [
     {

@@ -30,7 +30,7 @@ export default async function ServicesPage() {
       <section className="py-20">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           {groups.map((g) => (
-            <div key={g.kind}>
+            <div key={g.kind} id={g.kind === "city" ? "locations" : "industries"} className="scroll-mt-28">
               <h2 className="text-2xl font-bold sm:text-3xl">{g.title}</h2>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 {landings

@@ -11,7 +11,6 @@ import Process from "@/components/sections/Process";
 import WhyUs from "@/components/sections/WhyUs";
 import Portfolio from "@/components/sections/Portfolio";
 import Testimonials from "@/components/sections/Testimonials";
-import Pricing from "@/components/sections/Pricing";
 import Faq from "@/components/sections/Faq";
 import Tools from "@/components/sections/Tools";
 import BlogPreview from "@/components/sections/BlogPreview";
@@ -35,7 +34,6 @@ export default function Home() {
       <WhyUs />
       <Portfolio />
       <Testimonials />
-      <Pricing />
       <Tools />
       <Faq />
       <BlogPreview />

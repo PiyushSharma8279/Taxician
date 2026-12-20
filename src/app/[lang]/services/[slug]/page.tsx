@@ -15,9 +15,9 @@ import Faq from "@/components/sections/Faq";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
 import LandingPage from "@/components/sections/LandingPage";
-import Plans from "@/components/sections/Plans";
 import { getLanding, landingSlugs } from "@/lib/content/landing";
 import { serviceExtra } from "@/lib/content/service-extra";
+import { getLandingDoc } from "@/lib/content/landing-docs";
 
 export function generateStaticParams() {
   return [...serviceSlugs, ...landingSlugs].map((slug) => ({ slug }));
@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   const { lang, c } = await getContent();
   const s = c.services.find((x) => x.slug === slug);
   const landing = getLanding(slug, lang);
+  const doc = getLandingDoc(slug, lang);
+  // The client's documents give a full title tag, so it replaces the "| TECH Codence" template.
+  if (doc) return { ...pageMeta(lang, `/services/${slug}`, undefined, doc.description), title: { absolute: doc.title } };
   if (landing) return pageMeta(lang, `/services/${slug}`, landing.title, landing.intro);
   return s ? pageMeta(lang, `/services/${slug}`, s.title, s.short) : {};
 }
@@ -155,14 +158,6 @@ async function ServiceContent({ params }: { params: PageProps<"/[lang]/services/
         </section>
       )}
 
-      {extra?.plans && (
-        <section className="py-20">
-          <div className="container-x">
-            <h2 className="mb-10 text-center text-3xl font-bold sm:text-4xl">{c.ui.pricing.eyebrow}</h2>
-            <Plans plans={extra.plans} href={href("/contact")} cta={t.contact} />
-          </div>
-        </section>
-      )}
 
       <Process />
       <Faq items={extra?.faqs} />
